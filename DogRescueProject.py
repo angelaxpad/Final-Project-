@@ -1,3 +1,4 @@
+
 # Dog Rescue Application
 # This program manages information about rescue dogs.
 
@@ -66,21 +67,25 @@ def add_dog():
     print("Dog added successfully!")
 
 
-# Function to view all dogs
+# Function to view all dogs in a table
 def view_dogs():
     print("\nDog List")
-    print("--------------------------------")
+    print("-" * 65)
+    print(f"{'Name':<15}{'Breed':<22}{'Age':<10}{'Weight':<10}")
+    print("-" * 65)
 
     if len(dogs) == 0:
         print("No dogs registered.")
-
     else:
         for dog in dogs:
-            print("Name:", dog["name"])
-            print("Breed:", dog["breed"])
-            print("Age:", dog["age"])
-            print("Weight:", dog["weight"])
-            print("--------------------------------")
+            print(
+                f"{dog['name']:<15}"
+                f"{dog['breed']:<22}"
+                f"{dog['age']:<10}"
+                f"{dog['weight']:<10}"
+            )
+
+    print("-" * 65)
 
 
 # Function to find a dog
